@@ -1,7 +1,7 @@
 {
- "actualizado": "2026-11-12T15:04:10+00:00",
+ "actualizado": "2026-12-15T01:22:41+00:00",
  "fuente": "AENA · Informes mensuales de tráfico y notas de prensa del Aeropuerto de Málaga-Costa del Sol",
- "ultimo_mes": "2026-10",
+ "ultimo_mes": "2026-11",
  "meses": {
   "2015-01": {
    "pax": 644750,
@@ -1658,6 +1658,18 @@
    "acum_ops": 169422,
    "acum_ops_var": 0.0482,
    "blob": "1576875582675"
+  },
+  "2026-11": {
+   "pax": 1863065,
+   "pax_var": 0.0631,
+   "ops": 13325,
+   "ops_var": 0.0471,
+   "estado": "provisional",
+   "acum_pax": 26689957,
+   "acum_pax_var": 0.0642,
+   "acum_ops": 182747,
+   "acum_ops_var": 0.0481,
+   "blob": "1576875907211"
   }
  },
  "anual": {
@@ -1750,11 +1762,11 @@
    "completo": true
   },
   "2026": {
-   "pax": 24826892,
-   "pax_var": 0.0643,
-   "ops": 169422,
-   "ops_var": 0.0482,
-   "hasta": "2026-10",
+   "pax": 26689957,
+   "pax_var": 0.0642,
+   "ops": 182747,
+   "ops_var": 0.0481,
+   "hasta": "2026-11",
    "completo": false
   }
  },
@@ -2650,6 +2662,28 @@
     {
      "pais": "Polonia",
      "pax": 105607
+    }
+   ]
+  },
+  "2026-11": {
+   "url": "https://www.aena.es/doc/detalleprensa/261214-agp-estadisticas-noviembre.pdf",
+   "tipo": "mes",
+   "paises": [
+    {
+     "pais": "Reino Unido",
+     "pax": 328715
+    },
+    {
+     "pais": "Alemania",
+     "pax": 144746
+    },
+    {
+     "pais": "Países Bajos",
+     "pax": 114413
+    },
+    {
+     "pais": "Italia",
+     "pax": 109656
     }
    ]
   }
