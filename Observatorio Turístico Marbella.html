@@ -1794,50 +1794,6 @@ section h2::before { background: #1ADEB1; }
   </div>
 </main>
 
-<!-- ── CHATBOT ──────────────────────────────────────────── -->
-<button id="chatbot-toggle" aria-label="Abrir asistente">
-  <span class="chatbot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5Z"/></svg></span>
-  <span class="chatbot-label">Asistente IA</span>
-  <span class="chatbot-pulse"></span>
-</button>
-
-<div id="chatbot" class="chatbot-panel" aria-hidden="true">
-  <div class="chatbot-header">
-    <div class="chatbot-title">
-      <div class="chatbot-avatar">M</div>
-      <div>
-        <div class="chatbot-title-name">Marbella DTI · Asistente</div>
-        <div class="chatbot-title-sub">100% basado en datos del observatorio</div>
-      </div>
-    </div>
-    <button id="chatbot-close" aria-label="Cerrar">✕</button>
-  </div>
-  <div id="chatbot-messages" class="chatbot-messages">
-    <div class="chat-msg bot">
-      <div class="chat-bubble">
-        ¡Hola! Soy el asistente del Observatorio Turístico de Marbella. Puedo responder con los datos que ves en este dashboard: pernoctaciones, viajeros, ocupación, ADR/RevPAR, plataformas, VUT, aeropuerto, clima, tipos de cambio…
-        <br><br>
-        Prueba con preguntas como:
-      </div>
-    </div>
-    <div class="chat-suggestions" id="chat-suggestions">
-      <button class="chat-suggestion">Evolución de pernoctaciones desde 2019</button>
-      <button class="chat-suggestion">Compara hoteles vs apartamentos últimos 3 años</button>
-      <button class="chat-suggestion">Pernoctaciones 2024 vs 2023</button>
-      <button class="chat-suggestion">Mejores meses de ADR últimos 5 años</button>
-      <button class="chat-suggestion">Viajeros extranjeros vs españoles desde 2020</button>
-      <button class="chat-suggestion">Ocupación verano 2024</button>
-      <button class="chat-suggestion">Tendencia del RevPAR</button>
-      <button class="chat-suggestion">¿Cuántas VUT hay registradas?</button>
-    </div>
-  </div>
-  <form id="chatbot-form" class="chatbot-input-row">
-    <input id="chatbot-input" type="text" placeholder="Pregunta sobre los datos del observatorio…" autocomplete="off">
-    <button type="submit" aria-label="Enviar">→</button>
-  </form>
-  <div class="chatbot-foot">Las respuestas se generan localmente a partir de las series cargadas en el dashboard. No se envían datos a terceros.</div>
-</div>
-
 <!-- Informes con Claude: informe técnico mensual y nota de prensa -->
 <div id="ia-modal" role="dialog" aria-modal="true" aria-labelledby="ia-title">
   <div class="ia-box">
@@ -5621,6 +5577,7 @@ function chatHandle(q) {
 
 function initChatbot() {
     const toggle = document.getElementById("chatbot-toggle");
+    if (!toggle) return;  // asistente retirado (15-12-2026)
     const panel  = document.getElementById("chatbot");
     const close  = document.getElementById("chatbot-close");
     const form   = document.getElementById("chatbot-form");
