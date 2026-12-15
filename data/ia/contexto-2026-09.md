@@ -107,4 +107,4 @@ Primeros mercados internacionales citados por AENA en su nota de prensa (pasajer
 ### Viviendas con fines turísticos · Registro de Turismo de Andalucía (RTA, volcado OpenRTA)
 Altas inscritas en septiembre 2026: 30; mismo mes del año anterior: 33 (−9,09 %).
 Altas acumuladas enero–septiembre 2026: 633 frente a 1.449 en 2025 (−56,31 %).
-Parque inscrito a fecha del volcado (2026-12-13): 15.790 VUT y 92.201 plazas. Es la foto actual, no la del mes de referencia; el registro no refleja bajas con fecha.
+Parque inscrito a fecha del volcado (2026-12-14): 15.792 VUT y 92.213 plazas. Es la foto actual, no la del mes de referencia; el registro no refleja bajas con fecha.
