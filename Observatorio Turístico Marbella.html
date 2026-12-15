@@ -1247,6 +1247,11 @@ section h2::before { background: #1ADEB1; }
     .brand-logo img { max-width: 78px; }
     .sidebar .brand { display: none; }
 }
+/* ── Pestañas añadidas el 15-12-2026: mapa de VUT, embalse y economía de Marbella ── */
+.bloque-titulo { font-size: 1.3rem; font-weight: 700; color: var(--navy); margin: 28px 0 12px; padding-left: 12px; border-left: 5px solid #1ADEB1; }
+.mapa-vut-wrap { height: calc(100vh - 250px); min-height: 520px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.mapa-vut-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 720px) { .mapa-vut-wrap { height: 75vh; min-height: 420px; } }
 </style>
 </head>
 <body>
@@ -1265,6 +1270,7 @@ section h2::before { background: #1ADEB1; }
     <button data-view="eoap"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/></svg></span><span>Apartamentos</span></button>
     <button data-view="oat"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span>Plataformas digitales</span></button>
     <button data-view="rta"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M15 14l-3 3-2-2"/></svg></span><span>Viviendas turísticas</span></button>
+    <button data-view="mapavut"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>Mapa de VUT</span></button>
     <div class="nav-group">Demanda</div>
     <button data-view="comp"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><span>Comparativa</span></button>
     <button data-view="origen"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></span><span>Nacionalidades</span></button>
@@ -1592,6 +1598,49 @@ section h2::before { background: #1ADEB1; }
       <div class="chart-wrap"><canvas id="chEgatur"></canvas></div>
       <p class="legend-note">Gasto medio por turista y gasto medio diario. EGATUR no publica nivel municipal; se muestra el total nacional como referencia.</p>
     </section>
+
+    <h2 class="bloque-titulo">Economía de Marbella</h2>
+    <div id="mbl-estado" class="legend-note" style="margin:0 0 14px;color:var(--accent);border:0;padding:0">Cargando datos del Observatorio Económico…</div>
+    <div id="kpis-mbl" class="grid"></div>
+    <section>
+      <h2>Paro registrado en Marbella <span class="pill">SAE · Argos · mensual desde 2006</span></h2>
+      <div class="chart-wrap"><canvas id="chMblParo"></canvas></div>
+      <p class="legend-note">Demandantes de empleo parados a final de cada mes, en total y por sexo.</p>
+    </section>
+    <section>
+      <h2>Contratos firmados en Marbella <span class="pill">SAE · Argos · últimos 5 años</span></h2>
+      <div class="chart-wrap"><canvas id="chMblContratos"></canvas></div>
+      <p class="legend-note">Contratos registrados cada mes, indefinidos y temporales. La reforma laboral de 2022 dio la vuelta al reparto.</p>
+    </section>
+    <section>
+      <h2>Afiliados a la Seguridad Social residentes en Marbella <span class="pill">IECA · trimestral</span></h2>
+      <div class="chart-wrap"><canvas id="chMblAfiliacion"></canvas></div>
+      <p class="legend-note">Personas afiliadas que viven en Marbella, en total, en el régimen general y como autónomos.</p>
+    </section>
+    <section>
+      <h2>Compraventas de vivienda en Marbella <span class="pill">MIVAU · trimestral desde 2004</span></h2>
+      <div class="chart-wrap"><canvas id="chMblCompraventas"></canvas></div>
+      <p class="legend-note">Viviendas vendidas cada trimestre, nuevas y de segunda mano.</p>
+    </section>
+    <section>
+      <h2>Precio de la vivienda en Marbella <span class="pill">MIVAU · valor tasado €/m²</span></h2>
+      <div class="chart-wrap"><canvas id="chMblPrecio"></canvas></div>
+      <p class="legend-note">Valor medio tasado de la vivienda libre por metro cuadrado, cada trimestre.</p>
+    </section>
+    <section>
+      <h2>Población de Marbella por nacionalidad <span class="pill">INE · 1 de enero de cada año</span></h2>
+      <div class="chart-wrap"><canvas id="chMblPoblacion"></canvas></div>
+      <p class="legend-note">Residentes de nacionalidad española y extranjera. Datos del <a href="https://josehino.github.io/observatorio-economico-marbella/" target="_blank" rel="noopener">Observatorio Económico de Marbella</a>, que los recoge en cuanto cada fuente publica.</p>
+    </section>
+  </div>
+
+  <div id="view-mapavut" class="view">
+    <section class="mapa-vut-sec">
+      <h2>Mapa de calor de las viviendas turísticas <span class="pill">RTA · actualización diaria</span></h2>
+      <p class="legend-note" style="border:0;margin:0 0 12px;padding:0">Cada vivienda inscrita en el Registro de Turismo de Andalucía, situada en su edificio. Usa los filtros del mapa por zona, plazas o año de alta; al acercarte puedes abrir la ficha de cada vivienda o la vista 3D del edificio.
+        <a href="https://josehino.github.io/mapa-vut-marbella/" target="_blank" rel="noopener">Abrir el mapa a pantalla completa</a>.</p>
+      <div class="mapa-vut-wrap"><iframe id="mapa-vut-frame" title="Mapa de calor de las viviendas turísticas de Marbella" loading="lazy" allow="fullscreen"></iframe></div>
+    </section>
   </div>
 
   <!-- ── TABLA ───────────────────────────────────── -->
@@ -1633,6 +1682,25 @@ section h2::before { background: #1ADEB1; }
       <h2>Precipitación mensual acumulada (mm)</h2>
       <div class="chart-wrap"><canvas id="chClimaPrecip"></canvas></div>
       <p class="legend-note">Medias mensuales de temperatura máxima/mínima y precipitación acumulada. Útil para correlacionar con demanda turística.</p>
+    </section>
+
+    <h2 class="bloque-titulo">Embalse de La Concepción</h2>
+    <div id="embalse-estado" class="legend-note" style="margin:0 0 14px;color:var(--accent);border:0;padding:0">Cargando datos del embalse…</div>
+    <div id="kpis-embalse" class="grid"></div>
+    <section>
+      <h2>Agua embalsada día a día <span class="pill">REDIAM · Red Hidrosur · últimos 3 años</span></h2>
+      <div class="chart-wrap"><canvas id="chEmbalseDiario"></canvas></div>
+      <p class="legend-note">Volumen embalsado cada día (hm³) frente a la capacidad del embalse. La Concepción abastece a la Costa del Sol occidental, Marbella incluida.</p>
+    </section>
+    <section>
+      <h2 id="embalse-mismo-dia-h">Reserva en el mismo día de cada año <span class="pill">Desde 1990</span></h2>
+      <div class="chart-wrap"><canvas id="chEmbalseAnual"></canvas></div>
+      <p class="legend-note">Porcentaje de la capacidad lleno en la misma fecha de cada año: sitúa el nivel actual frente a años secos y húmedos.</p>
+    </section>
+    <section>
+      <h2>Lluvia mensual en la presa <span class="pill">Red Hidrosur · pluviómetro 016P01 · últimos 36 meses</span></h2>
+      <div class="chart-wrap"><canvas id="chEmbalseLluvia"></canvas></div>
+      <p class="legend-note">Litros por m² recogidos cada mes en el pluviómetro de la presa. Datos del <a href="https://josehino.github.io/observatorio-hidrico-concepcion/" target="_blank" rel="noopener">Observatorio hídrico de La Concepción</a>, que se actualiza cada 15 minutos.</p>
     </section>
   </div>
 
@@ -1832,7 +1900,14 @@ section h2::before { background: #1ADEB1; }
     <a href="https://ec.europa.eu/eurostat/databrowser/view/avia_par_es" target="_blank">Eurostat</a> ·
     <a href="https://data.ecb.europa.eu" target="_blank">BCE</a> ·
     <a href="https://open-meteo.com" target="_blank">Open-Meteo</a> ·
-    <a href="https://www.aena.es/es/estadisticas/" target="_blank">AENA</a>
+    <a href="https://www.aena.es/es/estadisticas/" target="_blank">AENA</a> ·
+    <a href="https://catalogodatos.cnmc.es/" target="_blank">CNMC</a> ·
+    <a href="https://www.juntadeandalucia.es/empleo/webargos/" target="_blank">SAE Argos</a> ·
+    <a href="https://www.juntadeandalucia.es/institutodeestadisticaycartografia/" target="_blank">IECA</a> ·
+    <a href="https://apps.fomento.gob.es/BoletinOnline2/" target="_blank">MIVAU</a> ·
+    <a href="https://portalrediam.cica.es/embalses/" target="_blank">REDIAM</a> ·
+    <a href="https://www.redhidrosurmedioambiente.es/" target="_blank">Hidrosur</a> ·
+    <a href="https://www.juntadeandalucia.es/turismoyandaluciaexterior/" target="_blank">RTA</a>
   </span>
   <span style="opacity:.5;font-size:10px">Marbella · Destino Turístico Inteligente · Open Data</span>
 </footer>
@@ -1897,6 +1972,9 @@ const API    = "https://servicios.ine.es/wstempus/js/ES/DATOS_SERIE/";
 const STATUS = document.getElementById("status");
 // useGrouping:"always" es imprescindible: el locale es-ES por defecto NO separa
 // los millares en números de 4 cifras (5915 → "5915" en vez de "5.915").
+// En la copia publicada en AMMAConsulting los robots de datos están apagados: los JSON se leen de la web de JoseHino.
+const DATA_BASE = /ammaconsulting\.github\.io$/i.test(location.hostname)
+    ? "https://josehino.github.io/observatorio-turistico-marbella/data/" : "data/";
 const fmt    = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 2, useGrouping: "always" });
 const fmt0   = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 0, useGrouping: "always" });
 const MESES  = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
@@ -2658,7 +2736,7 @@ async function dlRTAaltas() {
 }
 
 async function dlAENA() {
-    const r = await fetch("data/aena_agp.json", { cache: "no-cache" });
+    const r = await fetch(DATA_BASE + "aena_agp.json", { cache: "no-cache" });
     if (!r.ok) throw new Error("HTTP " + r.status);
     return r.json();
 }
@@ -2683,7 +2761,7 @@ async function dlAENAmercados() {
 
 // ── Datos leídos de las gráficas de una pestaña ──
 function dlCargarVista(view) {
-    if (view === "weather" && !LOADED.weather) { loadWeather(); loadHistoricalWeather(); LOADED.weather = true; }
+    if (view === "weather" && !LOADED.weather) { loadWeather(); loadHistoricalWeather(); loadEmbalse(); LOADED.weather = true; }
     if (view === "airport" && !LOADED.airport) { loadAirport(); LOADED.airport = true; }
     if (view === "origen"  && !LOADED.origen)  { loadOrigen();  LOADED.origen  = true; }
     if (view === "econ"    && !LOADED.econ)    { loadEcon();    LOADED.econ    = true; }
@@ -3033,7 +3111,7 @@ async function loadAirport() {
     const est = document.getElementById("airport-estado");
     est.textContent = "Consultando AENA y Eurostat…";
     // AENA: JSON que deja la Action actualizar-aena.yml (AENA no admite CORS).
-    const aenaP = fetch("data/aena_agp.json", { cache: "no-cache" })
+    const aenaP = fetch(DATA_BASE + "aena_agp.json", { cache: "no-cache" })
         .then(r => r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status)));
     // Eurostat: detalle por ruta (va con mucho retraso). Ventana de 84 meses.
     const sinceMonth = new Date(); sinceMonth.setMonth(sinceMonth.getMonth() - 84);
@@ -3241,7 +3319,7 @@ const trenMill = v => fmt.format(Math.round(v / 1e4) / 100) + " M";
 
 async function cargarTren() {
     if (TREN) return TREN;
-    const r = await fetch("data/ferrocarril.json", { cache: "no-cache" });
+    const r = await fetch(DATA_BASE + "ferrocarril.json", { cache: "no-cache" });
     if (!r.ok) throw new Error("HTTP " + r.status);
     TREN = await r.json();
     return TREN;
@@ -4355,11 +4433,193 @@ async function loadHistoricalWeather() {
 // ═══════════════════════════════════════════════════════════════════════════
 // ECONOMÍA
 // ═══════════════════════════════════════════════════════════════════════════
+
+// ═══════════════════════════════════════════════════════════════════════════
+// Pestañas añadidas el 15-12-2026. Leen en vivo los datos de los otros
+// observatorios (GitHub Pages sirve con CORS abierto), así están siempre al día.
+// ═══════════════════════════════════════════════════════════════════════════
+const OBS_HIDRICO   = "https://josehino.github.io/observatorio-hidrico-concepcion/data/data.js";
+const OBS_ECONOMICO = "https://josehino.github.io/observatorio-economico-marbella/data/";
+const MAPA_VUT_URL  = "https://josehino.github.io/mapa-vut-marbella/";
+const MESES_CORTOS  = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const kpiHTML = k => `<div class="kpi${k.cls || ""}"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div><div class="sub">${k.sub || ""}</div></div>`;
+const varPct = (a, b) => (a == null || !b) ? "" : `${a >= b ? "+" : ""}${fmt1.format((a / b - 1) * 100)} %`;
+const fechaES = iso => { const [y, m, d] = iso.slice(0, 10).split("-"); return `${+d} ${MESES_CORTOS[+m - 1]} ${y}`; };
+const trimES = t => { const [y, m] = t.split("-"); return `T${Math.ceil(+m / 3)} ${y}`; };
+function estadoOK(id, txt) { const e = document.getElementById(id); if (e) { e.textContent = txt; e.style.color = "var(--good)"; } }
+function estadoKO(id, txt) { const e = document.getElementById(id); if (e) { e.textContent = txt; e.style.color = "var(--bad)"; } }
+
+function cargarMapaVUT() {
+    const f = document.getElementById("mapa-vut-frame");
+    if (f && !f.src) f.src = MAPA_VUT_URL;
+}
+
+// ── Embalse de La Concepción ─────────────────────────────────────────────
+async function loadEmbalse() {
+    let D;
+    try {
+        const r = await fetch(OBS_HIDRICO, { cache: "no-cache" });
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        const t = await r.text();
+        D = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
+    } catch (e) { console.error(e); estadoKO("embalse-estado", "No se pudieron cargar los datos del embalse: " + e.message); return; }
+    const pasos = [() => renderEmbalseKPIs(D), () => renderEmbalseDiario(D), () => renderEmbalseAnual(D), () => renderEmbalseLluvia(D)];
+    pasos.forEach(f => { try { f(); } catch (e) { console.error(e); } });
+    estadoOK("embalse-estado", `Último dato: ${fechaES(D.embalse.fecha)} · fuente ${D.embalse.fuente} · revisado ${fechaES(D.meta.actualizado)}`);
+}
+
+function embalseSerie(D) {
+    // Serie diaria {fecha, vol, pct} a partir de la fecha de inicio
+    const ed = D.embalse_diario, t0 = Date.UTC(...ed.inicio.split("-").map((v, i) => i === 1 ? v - 1 : +v));
+    return ed.volumen.map((v, i) => ({ d: new Date(t0 + i * 864e5), vol: v, pct: ed.porcentaje[i] }));
+}
+
+function renderEmbalseKPIs(D) {
+    const S = embalseSerie(D), n = S.length - 1, hoy = S[n];
+    const hace = dias => S[n - dias] || null;
+    const a1 = hace(365), m1 = hace(30);
+    const mismoDia = S.filter(x => x.d.getUTCMonth() === hoy.d.getUTCMonth() && x.d.getUTCDate() === hoy.d.getUTCDate() && x.d.getUTCFullYear() >= 1996 && x.d.getUTCFullYear() < hoy.d.getUTCFullYear() && x.pct != null);
+    const media = mismoDia.length ? mismoDia.reduce((s, x) => s + x.pct, 0) / mismoDia.length : null;
+    const e = D.embalse;
+    const kpis = [
+        { lbl: "Agua embalsada", val: `${fmt.format(e.volumen)} hm³`, sub: `de ${fmt.format(e.capacidad)} hm³ de capacidad`, cls: " gold" },
+        { lbl: "Porcentaje lleno", val: `${fmt1.format(e.porcentaje)} %`, sub: a1 ? `${fmt1.format(a1.pct)} % hace un año` : "" },
+        { lbl: "Variación en 30 días", val: m1 ? `${hoy.vol - m1.vol >= 0 ? "+" : ""}${fmt.format(hoy.vol - m1.vol)} hm³` : "n/d", sub: "frente a hace un mes", cls: m1 && hoy.vol >= m1.vol ? " green" : " red" },
+        { lbl: `Media del ${fechaES(e.fecha).replace(/ \d{4}$/, "")} (1996-${hoy.d.getUTCFullYear() - 1})`, val: media != null ? `${fmt1.format(media)} %` : "n/d", sub: media != null ? `hoy ${e.porcentaje >= media ? "por encima" : "por debajo"} de la media` : "" },
+    ];
+    if (e.cota != null) kpis.push({ lbl: "Cota del agua", val: `${fmt.format(e.cota)} m`, sub: "sobre el nivel del mar" });
+    document.getElementById("kpis-embalse").innerHTML = kpis.map(kpiHTML).join("");
+}
+
+function renderEmbalseDiario(D) {
+    const S = embalseSerie(D), desde = S.length - 365 * 3;
+    const tramo = S.slice(Math.max(0, desde));
+    const capa = D.embalse_diario.capacidad || [];
+    const capDe = d => { let c = null; capa.forEach(x => { if (new Date(x.desde) <= d) c = x.capacidad; }); return c; };
+    trenLinea("chEmbalseDiario", tramo.map(x => fechaES(x.d.toISOString())), [
+        { label: "Agua embalsada (hm³)", data: tramo.map(x => x.vol), color: C.cyan, fill: true },
+        { label: "Capacidad (hm³)", data: tramo.map(x => capDe(x.d)), color: C.gold, dash: [5, 4], width: 1.5 },
+    ], { yFmt: v => fmt.format(v) });
+    // Algún día suelto sin lectura: se une la línea en lugar de dejar un hueco blanco
+    const ch = charts.chEmbalseDiario; if (ch) { ch.data.datasets.forEach(d => d.spanGaps = true); ch.update("none"); }
+}
+
+function renderEmbalseAnual(D) {
+    const S = embalseSerie(D), hoy = S.at(-1), m = hoy.d.getUTCMonth(), dd = hoy.d.getUTCDate();
+    const filas = S.filter(x => x.d.getUTCMonth() === m && x.d.getUTCDate() === dd && x.d.getUTCFullYear() >= 1990 && x.pct != null);
+    const h = document.getElementById("embalse-mismo-dia-h");
+    if (h) h.firstChild.textContent = `Reserva el ${dd} de ${["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][m]} de cada año `;
+    trenBarras("chEmbalseAnual", filas.map(x => String(x.d.getUTCFullYear())), [{
+        label: "% de la capacidad", data: filas.map(x => x.pct), color: C.cyan,
+        colors: filas.map((x, i) => i === filas.length - 1 ? "#1ADEB1" : "rgba(16,68,205,.72)"),
+    }], { yFmt: v => fmt1.format(v) + " %" });
+}
+
+function renderEmbalseLluvia(D) {
+    const L = D.lluvia_diaria, serie = L.series[L.ref] || [], t0 = new Date(L.inicio + "T00:00:00Z");
+    const porMes = new Map();
+    serie.forEach((v, i) => {
+        const d = new Date(t0.getTime() + i * 864e5), k = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+        if (!porMes.has(k)) porMes.set(k, null);
+        if (v != null) porMes.set(k, (porMes.get(k) || 0) + v);
+    });
+    const meses = [...porMes.keys()].sort().slice(-36);
+    trenBarras("chEmbalseLluvia", meses.map(fmtMonth), [{ label: "Lluvia (l/m²)", data: meses.map(k => porMes.get(k) == null ? null : Math.round(porMes.get(k) * 10) / 10), color: C.cyan }],
+        { yFmt: v => fmt.format(v) });
+}
+
+// ── Economía de Marbella (Observatorio Económico) ────────────────────────
+async function loadEconMarbella() {
+    const nombres = ["paro_mensual", "contratos_mensual", "afiliacion", "vivienda_marbella", "demografia"];
+    let E;
+    try {
+        const js = await Promise.all(nombres.map(n => fetch(OBS_ECONOMICO + n + ".json", { cache: "no-cache" })
+            .then(r => { if (!r.ok) throw new Error(n + ": HTTP " + r.status); return r.json(); })));
+        E = Object.fromEntries(nombres.map((n, i) => [n, js[i]]));
+    } catch (e) { console.error(e); estadoKO("mbl-estado", "No se pudieron cargar los datos del Observatorio Económico: " + e.message); return; }
+    const pasos = [renderMblKPIs, renderMblParo, renderMblContratos, renderMblAfiliacion, renderMblCompraventas, renderMblPrecio, renderMblPoblacion];
+    pasos.forEach(f => { try { f(E); } catch (e) { console.error(f.name, e); } });
+    const P = E.paro_mensual.serie.at(-1), A = E.afiliacion.marbella.total.at(-1), V = E.vivienda_marbella.compraventas.total.at(-1);
+    estadoOK("mbl-estado", `Paro y contratos hasta ${fmtMonth(P.t)} · afiliación hasta ${trimES(A.t)} · vivienda hasta ${trimES(V.t)}`);
+}
+
+function renderMblKPIs(E) {
+    const P = E.paro_mensual.serie, p = P.at(-1), p12 = P.find(x => x.t === `${+p.t.slice(0, 4) - 1}${p.t.slice(4)}`);
+    const Cs = E.contratos_mensual.serie, c = Cs.at(-1);
+    const A = E.afiliacion.marbella.total, a = A.at(-1), a4 = A.at(-5);
+    const V = E.vivienda_marbella.compraventas.total, v = V.at(-1), v4 = V.at(-5);
+    const T = E.vivienda_marbella.valor_tasado.total, t = T.at(-1), t4 = T.find(x => x.t === `${+t.t.slice(0, 4) - 1}${t.t.slice(4)}`);
+    const R = E.demografia.residentes, esp = R.nac_espanola.at(-1), ext = R.nac_extranjera.at(-1);
+    const sube = (a, b) => a != null && b != null && a >= b;
+    const kpis = [
+        { lbl: `Paro registrado · ${fmtMonth(p.t)}`, val: fmt0.format(p.total), sub: p12 ? `${varPct(p.total, p12.total)} interanual` : "", cls: p12 && p.total <= p12.total ? " green" : " red" },
+        { lbl: `Contratos · ${fmtMonth(c.t)}`, val: fmt0.format(c.total), sub: `${fmt0.format(c.indefinidos / c.total * 100)} % indefinidos` },
+        { lbl: `Afiliados residentes · ${trimES(a.t)}`, val: fmt0.format(a.v), sub: a4 ? `${varPct(a.v, a4.v)} interanual` : "", cls: sube(a.v, a4 && a4.v) ? " green" : "" },
+        { lbl: `Compraventas de vivienda · ${trimES(v.t)}`, val: fmt0.format(v.v), sub: v4 ? `${varPct(v.v, v4.v)} interanual` : "" },
+        { lbl: `Valor tasado · ${trimES(t.t)}`, val: `${fmt0.format(t.v)} €/m²`, sub: t4 ? `${varPct(t.v, t4.v)} interanual` : "", cls: " gold" },
+        { lbl: `Población · 1 ene ${esp.y}`, val: fmt0.format(esp.v + ext.v), sub: `${fmt1.format(ext.v / (esp.v + ext.v) * 100)} % extranjera` },
+    ];
+    document.getElementById("kpis-mbl").innerHTML = kpis.map(kpiHTML).join("");
+}
+
+function renderMblParo(E) {
+    const S = E.paro_mensual.serie;
+    trenLinea("chMblParo", S.map(x => fmtMonth(x.t)), [
+        { label: "Total", data: S.map(x => x.total), color: C.cyan, fill: true },
+        { label: "Mujeres", data: S.map(x => x.mujeres), color: C.green },
+        { label: "Hombres", data: S.map(x => x.hombres), color: C.gold },
+    ]);
+}
+
+function renderMblContratos(E) {
+    const S = E.contratos_mensual.serie.slice(-60);
+    trenBarras("chMblContratos", S.map(x => fmtMonth(x.t)), [
+        { label: "Indefinidos", data: S.map(x => x.indefinidos), color: C.cyan },
+        { label: "Temporales", data: S.map(x => x.temporales), color: C.teal },
+    ], { stacked: true });
+}
+
+function renderMblAfiliacion(E) {
+    const M = E.afiliacion.marbella, T = M.total.map(x => x.t);
+    const val = (arr) => { const m = new Map(arr.map(x => [x.t, x.v])); return T.map(t => m.get(t) ?? null); };
+    trenLinea("chMblAfiliacion", T.map(trimES), [
+        { label: "Total", data: val(M.total), color: C.cyan, fill: true },
+        { label: "Régimen general", data: val(M.general), color: C.blue },
+        { label: "Autónomos", data: val(M.autonomos), color: C.green },
+    ]);
+}
+
+function renderMblCompraventas(E) {
+    const V = E.vivienda_marbella.compraventas, T = V.total.map(x => x.t);
+    const val = (arr) => { const m = new Map(arr.map(x => [x.t, x.v])); return T.map(t => m.get(t) ?? null); };
+    trenBarras("chMblCompraventas", T.map(trimES), [
+        { label: "Segunda mano", data: val(V.segunda_mano), color: C.cyan },
+        { label: "Nueva", data: val(V.nueva), color: C.teal },
+    ], { stacked: true });
+}
+
+function renderMblPrecio(E) {
+    const T = E.vivienda_marbella.valor_tasado.total;
+    trenLinea("chMblPrecio", T.map(x => trimES(x.t)), [
+        { label: "Valor tasado (€/m²)", data: T.map(x => x.v), color: C.cyan, fill: true },
+    ], { yFmt: v => fmt0.format(v) + " €", y: { beginAtZero: false } });
+}
+
+function renderMblPoblacion(E) {
+    const R = E.demografia.residentes, Y = R.nac_espanola.map(x => x.y);
+    const val = (arr) => { const m = new Map(arr.map(x => [x.y, x.v])); return Y.map(y => m.get(y) ?? null); };
+    trenBarras("chMblPoblacion", Y.map(String), [
+        { label: "Nacionalidad española", data: val(R.nac_espanola), color: C.cyan },
+        { label: "Nacionalidad extranjera", data: val(R.nac_extranjera), color: C.teal },
+    ], { stacked: true });
+}
+
 async function loadEcon() {
     renderEconECB();
     renderEconGini();
     renderEconPresion();
     loadEgatur();        // gasto medio del turista (EGATUR · movido desde Nacionalidades)
+    loadEconMarbella();  // paro, contratos, afiliación, vivienda y población (Observatorio Económico)
 }
 
 // ─── RTA · Registro de Turismo de Andalucía ──────────────────────────────
@@ -4371,7 +4631,7 @@ async function loadEcon() {
 // ~323 MB) mediante scripts/build_rta_snapshot.mjs. Un workflow de GitHub Actions
 // lo regenera cada semana, de modo que la pestaña carga al instante y sin CORS.
 const RTA_SNAPSHOT_URLS = [
-    "data/rta_vut_marbella.json",                                                    // junto al HTML (GitHub Pages / servidor local)
+    DATA_BASE + "rta_vut_marbella.json",                                             // junto al HTML (GitHub Pages / servidor local)
     "https://josehino.github.io/observatorio-turistico-marbella/data/rta_vut_marbella.json",  // fallback si el HTML se abre en local (file://)
     "https://josehino.github.io/observatorio-turistico-marbella/data/rta_vut_marbella.json", // URL antigua (transición)
 ];
@@ -4817,7 +5077,7 @@ async function renderEconPresion() {
 }
 
 // ─── TABS ─────────────────────────────────────────────────────────────────
-const LOADED = { airport: false, origen: false, econ: false, weather: false, rta: false, tren: false };
+const LOADED = { airport: false, origen: false, econ: false, weather: false, rta: false, tren: false, mapavut: false };
 document.getElementById("tabs").addEventListener("click", e => {
     const btn = e.target.closest("button");
     if (!btn) return;
@@ -4826,13 +5086,14 @@ document.getElementById("tabs").addEventListener("click", e => {
     btn.classList.add("active");
     const view = btn.dataset.view;
     document.getElementById("view-" + view).classList.add("active");
-    if (view === "weather" && !LOADED.weather) { loadWeather(); loadHistoricalWeather(); LOADED.weather = true; }
+    if (view === "weather" && !LOADED.weather) { loadWeather(); loadHistoricalWeather(); loadEmbalse(); LOADED.weather = true; }
     else if (view === "weather")                {  /* already loaded */ }
     if (view === "airport" && !LOADED.airport) { loadAirport(); LOADED.airport = true; }
     if (view === "origen"  && !LOADED.origen)  { loadOrigen();  LOADED.origen  = true; }
     if (view === "econ"    && !LOADED.econ)    { loadEcon();    LOADED.econ    = true; }
     if (view === "rta"     && !LOADED.rta)     { loadRTA();     LOADED.rta     = true; }
     if (view === "tren"    && !LOADED.tren)    { loadTren();    LOADED.tren    = true; }
+    if (view === "mapavut" && !LOADED.mapavut) { cargarMapaVUT(); LOADED.mapavut = true; }
 });
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -5956,6 +6217,15 @@ window.addEventListener("DOMContentLoaded", () => {
 <script>
 const CAJA_GRAFICA = "section";
 const FUENTES_GRAFICAS = {
+  "chEmbalseDiario": [["REDIAM · Junta de Andalucía", "https://portalrediam.cica.es/embalses/"], ["Red Hidrosur", "https://www.redhidrosurmedioambiente.es/"]],
+  "chEmbalseAnual": [["REDIAM · Junta de Andalucía", "https://portalrediam.cica.es/embalses/"]],
+  "chEmbalseLluvia": [["Red Hidrosur · Junta de Andalucía", "https://www.redhidrosurmedioambiente.es/"]],
+  "chMblParo": [["Observatorio Argos · Servicio Andaluz de Empleo", "https://www.juntadeandalucia.es/empleo/webargos/"]],
+  "chMblContratos": [["Observatorio Argos · Servicio Andaluz de Empleo", "https://www.juntadeandalucia.es/empleo/webargos/"]],
+  "chMblAfiliacion": [["IECA · SIMA (Seguridad Social)", "https://www.juntadeandalucia.es/institutodeestadisticaycartografia/sima/"]],
+  "chMblCompraventas": [["Ministerio de Vivienda y Agenda Urbana", "https://apps.fomento.gob.es/BoletinOnline2/?nivel=2&orden=34000000"]],
+  "chMblPrecio": [["Ministerio de Vivienda y Agenda Urbana", "https://apps.fomento.gob.es/BoletinOnline2/?nivel=2&orden=35000000"]],
+  "chMblPoblacion": [["INE · Estadística Continua de Población", "https://www.ine.es/dyngs/INEbase/operacion.htm?c=Estadistica_C&cid=1254736177095"]],
   "chPernocEOH": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
   "chViajEOH": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
   "chOcupEOH": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
@@ -6033,13 +6303,14 @@ const FUENTES_GRAFICAS = {
         eoh:     ["Alojamiento", "Hoteles", "Pernoctaciones, viajeros, ocupación, estancia, empleo, planta y rentabilidad (ADR y RevPAR) de los hoteles de Marbella.", "INE · EOH e IRSH"],
         eoap:    ["Alojamiento", "Apartamentos turísticos", "Demanda, ocupación y estancia en los apartamentos turísticos reglados del municipio.", "INE · EOAP"],
         oat:     ["Alojamiento", "Plataformas digitales", "Alojamientos ocupados, pernoctaciones y estancia del alquiler turístico en plataformas, y su cuota frente al alojamiento reglado.", "INE · Estadística experimental"],
+        mapavut: ["Alojamiento", "Mapa de viviendas turísticas", "Mapa de calor de todas las viviendas con fines turísticos inscritas en Marbella, con ficha por vivienda y vista 3D por edificio.", "Junta de Andalucía · RTA · Catastro"],
         rta:     ["Alojamiento", "Viviendas turísticas", "Altas, stock acumulado y barrios con más viviendas con fines turísticos inscritas en el Registro de Turismo de Andalucía.", "Junta de Andalucía · RTA"],
         comp:    ["Demanda", "Comparativa de alojamientos", "Hoteles, apartamentos y plataformas en las mismas gráficas: pernoctaciones, viajeros, ocupación, estancia y empleo.", "INE · EOH, EOAP y OAT"],
         origen:  ["Demanda", "Nacionalidades", "De dónde vienen los turistas que se alojan en Marbella y cómo evoluciona cada mercado.", "INE · Turismo Costa del Sol · FRONTUR"],
         airport: ["Demanda", "Aeropuerto de Málaga", "Pasajeros, operaciones, mercados emisores y rutas del aeropuerto de Málaga-Costa del Sol.", "AENA"],
         tren:    ["Demanda", "Tren", "Alta velocidad Madrid-Málaga por operador, precio del billete, Larga y Media Distancia y Cercanías de Málaga.", "CNMC · Transportes · Renfe"],
-        econ:    ["Contexto", "Economía", "Tipos de cambio, estacionalidad, presión turística y gasto medio del turista internacional.", "INE · BCE · EGATUR"],
-        weather: ["Contexto", "Clima", "Tiempo actual, previsión a 7 días, clima histórico y precipitación mensual de Marbella.", "Open-Meteo"],
+        econ:    ["Contexto", "Economía", "Tipos de cambio, estacionalidad, presión turística y gasto del turista; y paro, contratos, afiliación, vivienda y población de Marbella.", "INE · BCE · SAE · IECA · MIVAU"],
+        weather: ["Contexto", "Clima", "Tiempo actual, previsión a 7 días, clima histórico y precipitación de Marbella, y estado del embalse de La Concepción.", "Open-Meteo · REDIAM · Hidrosur"],
         table:   ["Datos", "Descargas", "Cada conjunto de datos del observatorio, listo para descargar en Excel o CSV.", "Todas las fuentes"],
     };
     const ph = document.getElementById("page-head");
@@ -6051,7 +6322,7 @@ const FUENTES_GRAFICAS = {
         if (bc) bc.textContent = h[1];
     }
     // Enlaces directos: #hoteles, #aeropuerto…
-    const SLUG = { eoh:"hoteles", eoap:"apartamentos", oat:"plataformas", rta:"viviendas-turisticas", comp:"comparativa",
+    const SLUG = { eoh:"hoteles", eoap:"apartamentos", oat:"plataformas", rta:"viviendas-turisticas", mapavut:"mapa-vut", comp:"comparativa",
                    origen:"nacionalidades", airport:"aeropuerto", tren:"tren", econ:"economia", weather:"clima", table:"descargas" };
     const VIEW = Object.fromEntries(Object.entries(SLUG).map(([v, s]) => [s, v]));
     // Las gráficas se dibujan antes de que llegue la fuente Inter: al cargarla se vuelven a medir
