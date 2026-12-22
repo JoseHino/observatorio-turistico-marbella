@@ -23,8 +23,8 @@ Fuente: Observatorio Turístico de Marbella (punto turístico de Marbella del IN
 ### Rentabilidad hotelera · INE, Índice de Rentabilidad del Sector Hotelero (IRSH)
 | Indicador | Mes | Valor | Mismo mes año anterior | Var. interanual | Mes anterior | Var. mensual | Acumulado del año | Acumulado año anterior | Var. acumulada |
 |---|---|---|---|---|---|---|---|---|---|
-| ADR · tarifa media diaria (€) | diciembre 2025 · provisional | 226,89 | 298,56 | **−24,01 %** | 171,01 | +32,68 % |  |  |  |
-| RevPAR · ingreso por habitación disponible (€) | diciembre 2025 · provisional | 87,99 | 115,49 | **−23,81 %** | 94,69 | −7,08 % |  |  |  |
+| ADR · tarifa media diaria (€) | diciembre 2025 · provisional | 226,89 | 298,56 | **−24,01 %** | 170,86 | +32,79 % |  |  |  |
+| RevPAR · ingreso por habitación disponible (€) | diciembre 2025 · provisional | 87,99 | 115,49 | **−23,81 %** | 94,78 | −7,16 % |  |  |  |
 
 ### Apartamentos turísticos · INE, Encuesta de Ocupación en Apartamentos (EOAP)
 | Indicador | Mes | Valor | Mismo mes año anterior | Var. interanual | Mes anterior | Var. mensual | Acumulado del año | Acumulado año anterior | Var. acumulada |
@@ -97,4 +97,4 @@ AENA no ha publicado reparto por países para este mes.
 ### Viviendas con fines turísticos · Registro de Turismo de Andalucía (RTA, volcado OpenRTA)
 Altas inscritas en diciembre 2025: 61; mismo mes del año anterior: 95 (−35,79 %).
 Altas acumuladas enero–diciembre 2025: 1.587 frente a 2.101 en 2024 (−24,46 %).
-Parque inscrito a fecha del volcado (2026-12-20): 15.794 VUT y 92.235 plazas. Es la foto actual, no la del mes de referencia; el registro no refleja bajas con fecha.
+Parque inscrito a fecha del volcado (2026-12-22): 15.794 VUT y 92.235 plazas. Es la foto actual, no la del mes de referencia; el registro no refleja bajas con fecha.
